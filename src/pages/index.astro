@@ -43,7 +43,8 @@ const formacion = [
 
 const habilidades = [
     {
-        icono: "🌐",
+        numero: "01",
+        imagen: "/imagenes/desarrollo.jpg",
         titulo: "Desarrollo web",
         descripcion: "Creación de sitios e interfaces web.",
         tecnologias: [
@@ -52,7 +53,8 @@ const habilidades = [
         ]
     },
     {
-        icono: "🗄️",
+        numero: "02",
+        imagen: "/imagenes/base.jpg",
         titulo: "Bases de datos",
         descripcion: "Organización y gestión de información.",
         tecnologias: [
@@ -60,7 +62,8 @@ const habilidades = [
         ]
     },
     {
-        icono: "🐧",
+        numero: "03",
+        imagen: "/imagenes/sistemas.jpg",
         titulo: "Sistemas operativos",
         descripcion: "Sistemas y entornos de virtualización.",
         tecnologias: [
@@ -69,7 +72,8 @@ const habilidades = [
         ]
     },
     {
-        icono: "⚙️",
+        numero: "04",
+        imagen: "/imagenes/herramientas.jpg",
         titulo: "Herramientas de desarrollo",
         descripcion: "Programación y publicación de proyectos.",
         tecnologias: [
@@ -111,8 +115,7 @@ const proyectos = [
         aprendizaje:
             "Bases de datos relacionales, consultas SQL, funciones PostgreSQL, permisos y seguridad RLS.",
         tecnologias: [
-            "PostgreSQL", "SQL",
-            "Supabase", "RLS"
+            "PostgreSQL", "SQL", "Supabase", "RLS"
         ],
         enlace: ""
     },
@@ -251,7 +254,6 @@ const contacto = [
           content="Portafolio académico y tecnológico de Julio Cesar Quiroga Guarachi, estudiante de Ingeniería de Sistemas de UNITEPC, Bolivia." />
 
     <meta name="author" content={nombre} />
-
     <meta name="theme-color" content="#070c16" />
 
     <meta property="og:title"
@@ -261,7 +263,6 @@ const contacto = [
           content="Conoce mi formación, habilidades y proyectos tecnológicos." />
 
     <meta property="og:type" content="website" />
-
     <meta property="og:url" content={sitio + "/"} />
 
     <meta property="og:image"
@@ -278,7 +279,6 @@ const contacto = [
     <title>Julio Quiroga | Portafolio Académico</title>
 
     <script is:inline>
-
         try {
             const tema = localStorage.getItem("tema-julio");
 
@@ -286,9 +286,8 @@ const contacto = [
                 document.documentElement.dataset.tema = tema;
             }
         } catch (error) {
-            // Mantener el tema predeterminado.
+            // Mantener tema predeterminado.
         }
-
     </script>
 
 </head>
@@ -296,7 +295,6 @@ const contacto = [
 <body>
 
     <div class="fondo-tecnologico" aria-hidden="true"></div>
-
     <div id="barraProgreso" aria-hidden="true"></div>
 
     <a href="#contenidoPrincipal" class="saltar-contenido">
@@ -312,6 +310,14 @@ const contacto = [
             <a href="#inicio" class="logo">
                 JQ<span>.DEV</span>
             </a>
+
+            <ul class="menu" id="menuPrincipal">
+                {menu.map(([texto, enlace]) => (
+                    <li>
+                        <a href={enlace}>{texto}</a>
+                    </li>
+                ))}
+            </ul>
 
             <div class="controles">
 
@@ -334,16 +340,6 @@ const contacto = [
                 </button>
 
             </div>
-
-            <ul class="menu" id="menuPrincipal">
-
-                {menu.map(([texto, enlace]) => (
-                    <li>
-                        <a href={enlace}>{texto}</a>
-                    </li>
-                ))}
-
-            </ul>
 
         </nav>
 
@@ -456,8 +452,7 @@ const contacto = [
                     Mi objetivo es fortalecer mis conocimientos
                     en programación, bases de datos, sistemas
                     operativos y desarrollo web mediante
-                    proyectos académicos y soluciones
-                    tecnológicas.
+                    proyectos académicos y soluciones tecnológicas.
                 </p>
 
                 <p>
@@ -477,7 +472,7 @@ const contacto = [
 
         </section>
 
-        <!-- FORMACIÓN ACADÉMICA CON IMÁGENES -->
+        <!-- FORMACIÓN ACADÉMICA -->
 
         <section class="seccion revelar" id="formacion">
 
@@ -541,21 +536,19 @@ const contacto = [
                 />
 
                 <div>
-
                     <h3>Mi identidad universitaria</h3>
 
                     <p>
                         Universidad Técnica Privada Cosmos —
                         Ingeniería de Sistemas.
                     </p>
-
                 </div>
 
             </div>
 
         </section>
 
-        <!-- HABILIDADES -->
+        <!-- NUEVAS HABILIDADES CON IMÁGENES -->
 
         <section class="seccion revelar" id="habilidades">
 
@@ -570,31 +563,76 @@ const contacto = [
                 durante mi formación y desarrollo de proyectos.
             </p>
 
-            <div class="grid-dos">
+            <div class="grid-dos grid-habilidades">
 
                 {habilidades.map(habilidad => (
 
-                    <article class="tarjeta habilidad">
+                    <article class="tarjeta-habilidad">
 
-                        <div class="icono" aria-hidden="true">
-                            {habilidad.icono}
+                        <div class="imagen-habilidad">
+
+                            <img
+                                src={habilidad.imagen}
+                                alt={`Imagen representativa de ${habilidad.titulo}`}
+                                loading="lazy"
+                                decoding="async"
+                            />
+
                         </div>
 
-                        <h3>{habilidad.titulo}</h3>
+                        <div class="contenido-habilidad">
 
-                        <p>{habilidad.descripcion}</p>
+                            <span class="numero-academico">
+                                TECNOLOGÍA / {habilidad.numero}
+                            </span>
 
-                        <div class="tecnologias">
+                            <h3>{habilidad.titulo}</h3>
 
-                            {habilidad.tecnologias.map(t => (
-                                <span class="tecnologia">{t}</span>
-                            ))}
+                            <p>{habilidad.descripcion}</p>
+
+                            <div class="tecnologias">
+
+                                {habilidad.tecnologias.map(t => (
+
+                                    <span class="tecnologia">
+                                        {t}
+                                    </span>
+
+                                ))}
+
+                            </div>
 
                         </div>
 
                     </article>
 
                 ))}
+
+            </div>
+
+            <p class="nota">
+                Las imágenes son ilustrativas de cada área
+                tecnológica. Las etiquetas indican las
+                herramientas utilizadas durante mi aprendizaje.
+            </p>
+
+            <div class="identidad-academica aprendizaje">
+
+                <div class="icono-aprendizaje" aria-hidden="true">
+                    &lt;/&gt;
+                </div>
+
+                <div>
+
+                    <h3>En constante aprendizaje</h3>
+
+                    <p>
+                        Continúo fortaleciendo mis conocimientos
+                        mediante la práctica, la investigación
+                        y el desarrollo de nuevos proyectos.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -695,11 +733,9 @@ const contacto = [
                                 <div class="detalle">
 
                                     <h4>Objetivo</h4>
-
                                     <p>{proyecto.objetivo}</p>
 
                                     <h4>Aprendizaje obtenido</h4>
-
                                     <p>{proyecto.aprendizaje}</p>
 
                                 </div>
@@ -1029,7 +1065,6 @@ const contacto = [
             menuPrincipal?.classList.remove("abierto");
 
             botonMenu?.setAttribute("aria-expanded", "false");
-
             botonMenu?.setAttribute("aria-label", "Abrir menú");
 
             if (botonMenu) {
@@ -1600,11 +1635,11 @@ const contacto = [
     .proyecto,
     .estadistica,
     .tarjeta-contacto,
-    .tarjeta-formacion {
+    .tarjeta-formacion,
+    .tarjeta-habilidad {
         background: var(--tarjeta);
         border: 1px solid var(--borde);
         border-radius: 16px;
-
         transition:
             transform .3s,
             border-color .3s,
@@ -1618,7 +1653,8 @@ const contacto = [
 
     .tarjeta:hover,
     .proyecto:hover,
-    .tarjeta-formacion:hover {
+    .tarjeta-formacion:hover,
+    .tarjeta-habilidad:hover {
         transform: translateY(-5px);
         border-color: var(--cian);
         box-shadow: 0 10px 35px rgba(56,189,248,.08);
@@ -1639,12 +1675,7 @@ const contacto = [
         margin-top: 18px;
     }
 
-    .icono {
-        font-size: 36px;
-        margin-bottom: 18px;
-    }
-
-    /* NUEVA FORMACIÓN ACADÉMICA */
+    /* FORMACIÓN ACADÉMICA */
 
     .grid-formacion {
         align-items: stretch;
@@ -1748,23 +1779,67 @@ const contacto = [
         font-size: 15px;
     }
 
-    /* HABILIDADES */
+    /* NUEVAS TARJETAS DE HABILIDADES */
 
-    .habilidad {
-        position: relative;
-        overflow: hidden;
+    .grid-habilidades {
+        align-items: stretch;
     }
 
-    .habilidad::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
+    .tarjeta-habilidad {
+        overflow: hidden;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .imagen-habilidad {
+        position: relative;
         width: 100%;
-        height: 3px;
-        background: linear-gradient(
-            90deg, var(--azul), var(--cian), transparent
-        );
+        aspect-ratio: 16 / 9;
+        padding: 15px;
+        background: #ffffff;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 3px solid var(--cian);
+    }
+
+    .imagen-habilidad img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+        transition: transform .5s ease;
+    }
+
+    .tarjeta-habilidad:hover .imagen-habilidad img {
+        transform: scale(1.025);
+    }
+
+    .contenido-habilidad {
+        padding: 30px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contenido-habilidad h3 {
+        font-size: 25px;
+        color: var(--blanco);
+        margin-bottom: 12px;
+    }
+
+    .contenido-habilidad p {
+        color: var(--texto);
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .contenido-habilidad .tecnologias {
+        margin-top: auto;
     }
 
     .tecnologia {
@@ -1775,11 +1850,25 @@ const contacto = [
         padding: 7px 12px;
         font: 13px Consolas, monospace;
         display: inline-block;
-        transition: transform .3s;
+        transition: transform .3s, background .3s;
     }
 
     .tecnologia:hover {
         transform: translateY(-3px);
+        background: var(--superficie);
+    }
+
+    .icono-aprendizaje {
+        display: grid;
+        place-items: center;
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        background: var(--etiqueta);
+        color: var(--cian);
+        font: bold 24px Consolas, monospace;
     }
 
     /* PROYECTOS */
@@ -1820,13 +1909,11 @@ const contacto = [
         position: relative;
         padding: 45px 20px 30px;
         text-align: center;
-
         background: radial-gradient(
             circle at center,
             rgba(37,99,235,.18),
             var(--superficie)
         );
-
         border-bottom: 1px solid var(--borde);
     }
 
@@ -2003,7 +2090,6 @@ const contacto = [
         left: 0;
         height: 3px;
         width: 100%;
-
         background: linear-gradient(
             90deg, var(--color-contacto), transparent
         );
@@ -2078,7 +2164,6 @@ const contacto = [
         border: 1px solid var(--borde);
         border-radius: 18px;
         text-align: center;
-
         background: radial-gradient(
             circle at top,
             rgba(37,99,235,.15),
@@ -2252,12 +2337,18 @@ const contacto = [
             margin: auto;
         }
 
-        .imagen-academica {
+        .imagen-academica,
+        .imagen-habilidad {
             padding: 12px;
         }
 
-        .contenido-formacion {
+        .contenido-formacion,
+        .contenido-habilidad {
             padding: 24px;
+        }
+
+        .contenido-habilidad h3 {
+            font-size: 22px;
         }
 
         .identidad-academica {
@@ -2269,9 +2360,14 @@ const contacto = [
             font-size: 18px;
         }
 
-        .identidad-academica img {
+        .identidad-academica img,
+        .icono-aprendizaje {
             width: 55px;
             height: 55px;
+        }
+
+        .icono-aprendizaje {
+            font-size: 19px;
         }
 
         .estadisticas {
